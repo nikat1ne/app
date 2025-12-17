@@ -1,4 +1,5 @@
 package com.example.app;
+import com.example.app.utils.TaskReminderManager;
 import androidx.core.content.ContextCompat;
 import com.example.app.utils.NotificationHelper;
 import android.Manifest;
@@ -37,6 +38,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class CalendarActivity extends AppCompatActivity {
+
     private NotificationHelper notificationHelper;
     private static final int NOTIFICATION_PERMISSION_CODE = 101;
 
@@ -57,12 +59,23 @@ public class CalendarActivity extends AppCompatActivity {
     private int selectedDay;
     private SimpleDateFormat monthYearFormat;
     private SimpleDateFormat dayNameFormat;
+    private TaskReminderManager taskReminderManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // Инициализация помощника уведомлений
         notificationHelper = new NotificationHelper(this);
+        // Инициализация менеджера уведомлений о задачах
+        taskReminderManager = new TaskReminderManager(this);
+
+        // Запуск системы уведомлений
+        taskReminderManager.startAllReminders();
+
+        Toast.makeText(this, "Система уведомлений запущена", Toast.LENGTH_SHORT).show();
+        // ================================================================
+
+        setContentView(R.layout.activity_calendar);
 
         // Запрос разрешений (для Android 13+)
         requestNotificationPermission();
@@ -698,6 +711,15 @@ public class CalendarActivity extends AppCompatActivity {
             load_tasks_for_selected_day();
         }
     }
+    @Override
+    protected void onDestroy() {
+        // Останавливаем систему уведомлений
+        if (taskReminderManager != null) {
+            taskReminderManager.stopAllReminders();
+        }
+
+        super.onDestroy();
+    }
 
     @Override
     protected void onStart() {
@@ -726,4 +748,6 @@ public class CalendarActivity extends AppCompatActivity {
             Toast.makeText(this, "Уведомления готовы к работе", Toast.LENGTH_SHORT).show();
         }
     }
-}
+
+    }
+

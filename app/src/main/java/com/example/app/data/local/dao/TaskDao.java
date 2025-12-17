@@ -14,6 +14,27 @@ import java.util.Date;
 
 @Dao
 public interface TaskDao {
+    // ========== ИСПРАВЛЕННЫЕ МЕТОДЫ (заменили due_date на task_goal_date) ==========
+
+    /**
+     * Получить задачи по диапазону дат
+     */
+    @Query("SELECT * FROM tasks WHERE task_goal_date >= :startDate AND task_goal_date <= :endDate")
+    List<TaskEntity> getTasksByDateRange(Date startDate, Date endDate);
+
+    /**
+     * Получить задачи, у которых дедлайн между двумя датами
+     */
+    @Query("SELECT * FROM tasks WHERE task_goal_date >= :startDate AND task_goal_date <= :endDate")
+    List<TaskEntity> getTasksDueBetween(Date startDate, Date endDate);
+
+    /**
+     * Получить просроченные задачи (дедлайн раньше текущей даты)
+     */
+    @Query("SELECT * FROM tasks WHERE task_goal_date < :currentDate")
+    List<TaskEntity> getOverdueTasks(Date currentDate);
+
+    // ========== СУЩЕСТВУЮЩИЕ МЕТОДЫ (без изменений) ==========
 
     // Вставка задач
     @Insert(onConflict = OnConflictStrategy.REPLACE)

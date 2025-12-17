@@ -337,7 +337,7 @@ public class AddTaskActivity extends AppCompatActivity {
         task.setNotifyType(notifyType);
         task.setTaskNote(taskNote);
         task.setTaskReward(taskReward);
-        task.setStatus(0);
+        task.status = "0";
 
         // Дополнительные поля из TaskEntity
         task.setTaskCreationDate(new Date());

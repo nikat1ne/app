@@ -836,7 +836,8 @@ public class MainActivity extends AppCompatActivity {
             task.setUserId(entity.getUserId());
             task.setTaskName(entity.getTaskName());
             task.setTaskType(entity.getTaskType());
-            task.setTaskStatus(entity.getStatus());
+            int statusCode = entity.getStatusCode(); // конвертирует String → int
+            task.set_status(statusCode == 1 ? "выполнено" : "в процессе");
 
             // Конвертируем Date в String для API формата
             SimpleDateFormat dbFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
@@ -853,8 +854,8 @@ public class MainActivity extends AppCompatActivity {
             // Поля для отображения в UI
             task.set_time(formatTimeRangeForDisplay(entity.getNotifyStart(), entity.getTaskGoalDate()));
             task.set_title(entity.getTaskName() != null ? entity.getTaskName() : "Новая задача");
-            task.set_status(entity.getStatus()==1 ? "выполнено" : "в процессе");
-            task.set_completed(entity.getStatus()==1);
+            task.set_status("completed".equals(entity.getStatus()) ? "выполнено" : "в процессе");
+            task.set_completed("completed".equals(entity.getStatus()));
             task.set_icon_name(getIconNameForTaskType(entity.getTaskType()));
             task.set_duration(calculateDurationForDisplay(entity.getNotifyStart(), entity.getTaskGoalDate()));
 

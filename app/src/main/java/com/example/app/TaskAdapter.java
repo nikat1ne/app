@@ -163,7 +163,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
                 if (taskEntity != null) {
                     // Обновляем статус
-                    taskEntity.setStatus(status);
+                    taskEntity.status = String.valueOf(status); // конвертируем int в String
 
                     // Обновляем syncStatus для последующей синхронизации
                     taskEntity.setSyncStatus("pending");

@@ -256,6 +256,8 @@
           android:textStyle="bold"
           android:layout_marginBottom="@dimen/padding_20" />
 
+
+
       <androidx.recyclerview.widget.RecyclerView
           android:id="@+id/rv_day_tasks"
           android:layout_width="match_parent"

@@ -59,13 +59,9 @@ public class TaskEntity {
     @ColumnInfo(name = "task_creation_date")
     private Date taskCreationDate;
 
-    // Статус задачи
+    // Статус задачи - ИСПРАВЛЕНО: публичное поле
     @ColumnInfo(name = "status")
-
-    private String status; // "pending", "in_progress", "completed", "cancelled"private boolean status; // "pending", "in_progress", "completed", "cancelled"
-
-    private int status; // 0, 1
-
+    public String status; // "pending", "in_progress", "completed", "cancelled"
 
     @ColumnInfo(name = "completed_at")
     @TypeConverters(DateConverter.class)
@@ -91,7 +87,7 @@ public class TaskEntity {
     public TaskEntity() {
         this.taskCreationDate = new Date();
         this.syncStatus = "pending";
-        this.status = 0;
+        this.status = "pending"; // ИСПРАВЛЕНО: "pending" вместо "0"
         this.updatedAt = new Date();
     }
 
@@ -168,14 +164,29 @@ public class TaskEntity {
     public Date getTaskCreationDate() { return taskCreationDate; }
     public void setTaskCreationDate(Date taskCreationDate) { this.taskCreationDate = taskCreationDate; }
 
-    public int getStatus() { return status; }
-    public void setStatus(int status) {
-        this.status = status;
-        this.updatedAt = new Date();
+    // ИСПРАВЛЕНО: Геттер для статуса - удален, т.к. поле публичное
+    // public String getStatus() { return status; } // НЕ НУЖЕН - поле публичное
 
-        if (status == 1) {
-            this.completedAt = new Date();
-        }
+    // ИСПРАВЛЕНО: Сеттер для статуса - удален, т.к. поле публичное
+    // public void setStatus(String status) { // НЕ НУЖЕН - поле публичное
+    //     this.status = status;
+    //     this.updatedAt = new Date();
+    //
+    //     if ("completed".equals(status)) {
+    //         this.completedAt = new Date();
+    //     }
+    // }
+
+    // Метод для удобной проверки статуса
+    public boolean isCompleted() {
+        return "completed".equals(status);
+    }
+
+    // Метод для удобного изменения статуса
+    public void markAsCompleted() {
+        this.status = "completed";
+        this.completedAt = new Date();
+        this.updatedAt = new Date();
     }
 
     public Date getCompletedAt() { return completedAt; }
@@ -203,5 +214,25 @@ public class TaskEntity {
         if (deleted) {
             this.syncStatus = "deleted";
         }
+    }
+
+
+
+    // Добавь эти методы:
+    public String getStatus() {
+        return this.status;
+
+    }
+
+    public boolean isTaskCompleted() {
+        return "completed".equals(this.status) || "1".equals(this.status);
+    }
+
+    public int getStatusCode() {
+        if ("pending".equals(status)) return 0;
+        else if ("completed".equals(status) || "1".equals(status)) return 1;
+        else if ("in_progress".equals(status)) return 2;
+        else if ("cancelled".equals(status)) return 3;
+        else return 0;
     }
 }
